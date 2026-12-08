@@ -1,6 +1,7 @@
 require("keys")
 require("navigation")
 require("popups")
+require("pr_review")
 require("sessions")
 require("worktrees")
 require("restore")

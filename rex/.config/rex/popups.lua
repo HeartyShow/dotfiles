@@ -5,7 +5,7 @@ local function bounds(width, height)
 end
 
 -- Focusing a floating layer ends the window's zoom, so the popup re-zooms the pane when its command exits.
-local rezoom = [["$@"; status=$?; "$REX_BIN_DIR/rex" api call session.zoom_block "{\"session_id\":\"$REX_SESSION\",\"block_id\":\"$0\",\"zoom\":true}" >/dev/null; exit $status]]
+local rezoom = [[session=$1; shift; "$@"; status=$?; "$REX_BIN_DIR/rex" api call session.zoom_block "{\"session_id\":\"$session\",\"block_id\":\"$0\",\"zoom\":true}" >/dev/null; exit $status]]
 
 -- Scripts can pass `cwd` and space-separated extra `args` for the popup command.
 local function popup(name, title, command, width, height)
@@ -21,7 +21,7 @@ local function popup(name, title, command, width, height)
       for word in (args.args or ""):gmatch("%S+") do full[#full + 1] = word end
       local window = lib.active_window(ctx.session_id)
       if window and window.zoomed_block_id then
-        for i, word in ipairs({ "sh", "-c", rezoom, window.zoomed_block_id }) do table.insert(full, i, word) end
+        for i, word in ipairs({ "sh", "-c", rezoom, window.zoomed_block_id, ctx.session_id }) do table.insert(full, i, word) end
       end
       return rex.session.new_layer{
         session_id = ctx.session_id,
@@ -83,7 +83,9 @@ local function persistent_popup(name, title, command, width, height)
 end
 
 popup("popup_tuicr", "Review Worktree Changes (tuicr)", { "tuicr" }, 0.95, 0.9)
-persistent_popup("popup_gh_dash", "GitHub Dashboard (gh-dash)", { "gh-dash" }, 0.95, 0.9)
+-- Popups skip ~/.zshrc, so the device-local gh-dash config is picked up here too.
+local gh_dash = [[[ -f "$0" ] && export GH_DASH_CONFIG="$0"; exec gh-dash]]
+persistent_popup("popup_gh_dash", "GitHub Dashboard (gh-dash)", { "sh", "-c", gh_dash, lib.home .. "/.config/local/gh-dash/config.yml" }, 0.95, 0.9)
 persistent_popup("popup_slack", "Slack (slk)", { "slk" }, 0.95, 0.9)
 persistent_popup("popup_assistant", "Assistant (OpenCode)", { "sh", lib.home .. "/.config/opencode-assistant/assistant.sh" }, 0.95, 0.9)
 
