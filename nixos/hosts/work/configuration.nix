@@ -10,8 +10,8 @@
     git vim wget gnupg pinentry_mac
   ];
 
-  # Set the default editor to vim
-  environment.variables.EDITOR = "vim";
+  # Non-interactive shells (Rex panes, popups) never read ~/.zshrc, so the default editor is set here.
+  environment.variables.EDITOR = "nvim";
 
   security.pam.services.sudo_local = {
     touchIdAuth = true;

@@ -37,6 +37,7 @@
       "raycast"
       "spotify"
       "crmne/tap/spotifast"
+      "tailscale-app"
       "upscayl"
       "visual-studio-code"
       "vlc"
