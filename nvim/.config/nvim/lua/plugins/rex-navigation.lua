@@ -1,6 +1,6 @@
 -- Ctrl+hjkl moves between nvim splits, then across Rex panes at the edge.
 -- Goes through Rex's `focus_pane` action (not `rex focus`) so Rex remembers the pane we left.
-if not vim.env.REX_SESSION or not vim.env.REX_BIN_DIR then
+if not vim.env.REX_BLOCK or not vim.env.REX_BIN_DIR then
   return {}
 end
 
