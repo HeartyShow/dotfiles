@@ -33,6 +33,11 @@ in {
     "rex.agents.names-sessions" = false;
     "rex.client.remoteControl" = true;
     "rex.developer-mode-enabled" = true;
+    "rex.server.automatic-restart-enabled" = true;
+    "rex.server.block-plugin-reload-enabled" = false;
+    "rex.server.run-mode" = "bundled";
+    "rex.server.tailnet-enabled" = true;
+    "rex.server.web-client-origin-patterns" = [ "https://rex.superlogical.com" ];
     RexAppUpdateChannel = "snapshot";
     "Workspace.activePaneBorderColor" = "accent";
     "Workspace.activePaneBorderOpacity" = 0.8;
@@ -49,13 +54,15 @@ in {
     "Workspace.hiddenPaneButtons" = [ "close" "float" "minimize" "splitDown" "splitRight" "zoom" ];
     "Workspace.inactivePaneFadeMode" = "both";
     "Workspace.interfaceStyle" = "useTheme";
+    "Workspace.launchKeyboardLayoutID" = "com.apple.keylayout.US";
     "Workspace.lightThemeID" = "merino-light";
     "Workspace.notificationPosition" = "top-right";
-    "Workspace.paneDensity" = "compact";
+    "Workspace.paneDensity" = "comfortable";
     "Workspace.paneHeaderVisibility" = "always";
     "Workspace.preservesWindowWidthOnSidebarToggle" = true;
+    "Workspace.programActivitySoundVolume" = 0.5;
     "Workspace.shellIconTheme" = "themed";
-    "Workspace.showsActivePaneBorder" = false;
+    "Workspace.showsActivePaneBorder" = true;
     "Workspace.showsIdleProgramsInActivity" = false;
     "Workspace.showsPaneHeaders" = false;
     "Workspace.showsProcessesInActivity" = true;
@@ -66,12 +73,13 @@ in {
     "Workspace.tabIconColorMode" = "always";
     "Workspace.tabIconCount" = 3;
     "Workspace.tabIconTintMode" = "off";
-    "Workspace.tabStyle" = "vertical";
+    "Workspace.tabStyle" = "horizontal";
     "Workspace.terminalCopyAnimation" = true;
     "Workspace.terminalCopyOnSelect" = true;
     "Workspace.terminalCursorBlinkIntervalMilliseconds" = 500;
     "Workspace.terminalCursorBlinkUsesCustomInterval" = false;
     "Workspace.terminalCursorStyle" = "block";
+    "Workspace.terminalCursorStyleForced" = false;
     "Workspace.terminalCustomSchemeLinks" = "ask";
     "Workspace.terminalFontName" = "JetBrainsMono Nerd Font Mono";
     "Workspace.terminalFontPointSize" = 13.0;
@@ -82,6 +90,8 @@ in {
     "Workspace.terminalSelectionRoundedCorners" = true;
     "Workspace.terminalSmoothScrolling" = false;
     "Workspace.tintsPanesWithProgramBackground" = true;
+    "Workspace.toolbarBehavior" = "alwaysShow";
+    "Workspace.usesPaneGlass" = false;
     "Workspace.usesStandardInactiveWindowPaneStyles" = false;
   };
 }
