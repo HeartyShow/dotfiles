@@ -17,11 +17,12 @@ issuesSections:
     filters: is:open involves:@me -author:@me
 keybindings:
   prs:
-    - key: C
-      name: code review
+    - key: R
+      name: review with opencode
       command: >
-        if [ -n "$REX_SESSION" ];
-        then rex window new -s "$REX_SESSION" "PR-{{.PrNumber}}" -- tuicr pr {{.RepoName}}#{{.PrNumber}};
+        if [ -n "$REX_BLOCK" ];
+        then "$REX_BIN_DIR/rex" do -s "$REX_BLOCK" open_pr_review repo={{.RepoName}} number={{.PrNumber}}
+        path="{{index . "RepoPath"}}" "title=$(gh pr view {{.PrNumber}} -R {{.RepoName}} --json title -q .title 2>/dev/null)" >/dev/null;
         else tmux new-window -n "PR-{{.PrNumber}}" 'tuicr pr {{.RepoName}}#{{.PrNumber}}';
         fi
 pager:
