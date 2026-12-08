@@ -26,7 +26,31 @@
     "title": false
   },
   "plugins": [
-    "opencode-vim@latest",
+    {
+      "package": "opencode-vim@latest",
+      "options": {
+        "vim": {
+          "keymaps": {
+            "insert": {
+              "<C-d>": "command:session.half.page.down",
+              "<C-u>": "command:session.half.page.up"
+            },
+            "normal": {
+              "<C-d>": "command:session.half.page.down",
+              "<C-u>": "command:session.half.page.up"
+            },
+            "visual": {
+              "<C-d>": "command:session.half.page.down",
+              "<C-u>": "command:session.half.page.up"
+            },
+            "visual-line": {
+              "<C-d>": "command:session.half.page.down",
+              "<C-u>": "command:session.half.page.up"
+            }
+          }
+        }
+      }
+    },
     "../opencode/tui-plugins/automations"
   ]
 }

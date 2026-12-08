@@ -12,11 +12,6 @@
 - Never hardcode secrets, tokens, or credentials.
 - Validate and sanitize all external input.
 
-## Company context
-- When a task needs company context (tickets, specs, design docs, Slack discussions, PR history, hiring data), delegate to @research instead of guessing.
-- Typical triggers: a Linear key (e.g. ABC-123), "the spec/RFC for…", "what was decided about…", "who owns…", links to Notion/Slack/Drive/Linear.
-- Do not use @research for code answerable from the repo, library docs (use context7), or public code examples (use gh_grep).
-
 ## Environment
 - I use git worktrees (bare clone + worktrunk), use the dedicated skill.
 - Configs and system packages live in ~/.dotfiles (stow + Nix flake, nix-darwin on macOS, NixOS on Linux); never install manually, use the `dotfiles` skill.
@@ -38,6 +33,7 @@
 - Never push or open/update a PR before I review the changes, unless I explicitly say to go ahead without review.
 - Review flow: whenever you want a review (e.g. before publishing or updating a PR), follow the `/tuicr-open` command steps with the `tuicr_review` tool, address my comments, then ask before pushing.
 - An auto-accept answer to `tuicr_review` means I trust the code: it counts as reviewed.
+- Answer my open questions in the chat first and let me read them; only call `tuicr_review` once I have nothing left to read (or I ask for the review).
 
 ## Behavior
 - Always check for existing tests before modifying logic.

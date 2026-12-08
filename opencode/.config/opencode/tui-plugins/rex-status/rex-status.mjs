@@ -36,7 +36,7 @@ function lastAssistantText(context, sessionID) {
 
 function enabled(context) {
   if (typeof context.renderer?.setProgramStatus !== "function") return false
-  return context.options?.force === true || Boolean(process.env.REX_SESSION)
+  return context.options?.force === true || Boolean(process.env.REX_BLOCK)
 }
 
 export default {
